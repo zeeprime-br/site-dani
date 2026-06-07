@@ -5,9 +5,23 @@ import { CTAButton } from "@/components/cta-button"
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden">
-      {/* Background Image - Full opacity */}
-      <div className="absolute inset-0">
+    <section className="relative w-full">
+
+      {/* ── MOBILE: portrait image at top ── */}
+      <div className="relative h-[65vw] w-full overflow-hidden md:hidden">
+        <Image
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Slice%2012-u6Ezmw6lYFj1Id52U9ODZPlJguzLDm.png"
+          alt="Dra. Danielle Telles"
+          fill
+          className="object-cover object-right-top"
+          priority
+        />
+        {/* Fade into cream content below */}
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FDFBF7] to-transparent" />
+      </div>
+
+      {/* ── DESKTOP: full-bleed background image ── */}
+      <div className="absolute inset-0 hidden md:block">
         <Image
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Slice%2012-u6Ezmw6lYFj1Id52U9ODZPlJguzLDm.png"
           alt="Dra. Danielle Telles"
@@ -15,12 +29,14 @@ export function Hero() {
           className="object-cover object-right"
           priority
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/30 to-transparent" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 flex min-h-screen items-center">
-        <div className="container mx-auto px-6 md:px-12 lg:px-24">
+      {/* ── Content ── */}
+      <div className="relative z-10 bg-[#FDFBF7] px-6 pb-12 pt-4 md:bg-transparent md:flex md:min-h-screen md:items-center md:px-12 lg:px-24">
+        <div className="mx-auto w-full max-w-7xl">
           <div className="max-w-lg lg:max-w-xl">
+
             {/* Logo */}
             <div className="mb-5">
               <Image
@@ -28,11 +44,11 @@ export function Hero() {
                 alt="Dra. Danielle Telles - Emagrecimento e Reposição Hormonal"
                 width={280}
                 height={90}
-                className="h-auto w-56 md:w-64"
+                className="h-auto w-48 md:w-56 lg:w-64"
               />
             </div>
 
-            {/* Disclaimer - Subtle and elegant */}
+            {/* Badge */}
             <div className="mb-4 flex items-center gap-3">
               <span className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#C86B53]">
                 Consulta Particular
@@ -48,16 +64,17 @@ export function Hero() {
               Você faz dieta, tenta de tudo para emagrecer… mas o peso sempre volta?
             </h1>
 
-            {/* H2/Subtitle - with bold highlights */}
+            {/* Subtitle */}
             <p className="mb-6 text-base leading-snug text-[#4A4846] md:text-lg text-pretty">
               Destrave o seu <strong className="font-semibold text-[#2D2B2A]">metabolismo na raiz</strong> com a <strong className="font-semibold text-[#2D2B2A]">tecnologia dos injetáveis</strong> e um acompanhamento médico completo. Um projeto com <strong className="font-semibold text-[#2D2B2A]">começo, meio e fim</strong> para que este seja o seu último investimento em emagrecimento.
             </p>
 
-            {/* CTA Button */}
+            {/* CTA */}
             <CTAButton size="lg" />
           </div>
         </div>
       </div>
+
     </section>
   )
 }

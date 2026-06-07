@@ -18,7 +18,26 @@ export function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null)
   const [isAnimating, setIsAnimating] = useState(false)
+  const [itemsPerView, setItemsPerView] = useState(3)
   const sectionRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth < 768) setItemsPerView(1)
+      else if (window.innerWidth < 1024) setItemsPerView(2)
+      else setItemsPerView(3)
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  useEffect(() => {
+    setCurrentIndex(prev => {
+      const max = Math.max(0, testimonials.length - itemsPerView)
+      return prev > max ? max : prev
+    })
+  }, [itemsPerView])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -105,7 +124,7 @@ export function Testimonials() {
         <button
           onClick={prevSlide}
           disabled={isAnimating}
-          className="absolute -left-2 top-1/2 z-30 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#473020]/80 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#C86B53] hover:bg-[#C86B53] hover:text-white disabled:opacity-50 md:left-4 lg:-left-4"
+          className="absolute left-0 top-1/2 z-30 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#473020]/80 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#C86B53] hover:bg-[#C86B53] hover:text-white disabled:opacity-50 md:left-4 lg:-left-4"
           aria-label="Anterior"
         >
           <ChevronLeft className="h-6 w-6" />
@@ -114,7 +133,7 @@ export function Testimonials() {
         <button
           onClick={nextSlide}
           disabled={isAnimating}
-          className="absolute -right-2 top-1/2 z-30 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#473020]/80 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#C86B53] hover:bg-[#C86B53] hover:text-white disabled:opacity-50 md:right-4 lg:-right-4"
+          className="absolute right-0 top-1/2 z-30 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#473020]/80 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#C86B53] hover:bg-[#C86B53] hover:text-white disabled:opacity-50 md:right-4 lg:-right-4"
           aria-label="Próximo"
         >
           <ChevronRight className="h-6 w-6" />
@@ -125,7 +144,7 @@ export function Testimonials() {
           <div 
             className="flex transition-transform duration-600 ease-out"
             style={{ 
-              transform: `translateX(calc(-${currentIndex * (100 / 3)}% - ${currentIndex * 8}px))`,
+              transform: `translateX(calc(-${currentIndex * (100 / itemsPerView)}% - ${currentIndex * 8}px))`,
               transitionDuration: '600ms',
               transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
             }}

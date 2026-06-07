@@ -80,7 +80,7 @@ export function PainSection() {
           {/* Right Column - Validation & Solution */}
           <div className={`space-y-8 transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
             {/* Validation Card */}
-            <div className="group relative overflow-hidden rounded-3xl bg-white p-10 shadow-xl shadow-[#C86B53]/5 transition-all duration-500 hover:shadow-2xl hover:shadow-[#C86B53]/10">
+            <div className="group relative overflow-hidden rounded-3xl bg-white p-6 md:p-10 shadow-xl shadow-[#C86B53]/5 transition-all duration-500 hover:shadow-2xl hover:shadow-[#C86B53]/10">
               {/* Accent corner */}
               <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#C86B53]/10 transition-transform duration-500 group-hover:scale-150" />
               

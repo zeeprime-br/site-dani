@@ -45,7 +45,7 @@ export function Investment() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#473020] px-6 py-32 md:px-16 lg:px-32"
+      className="relative overflow-hidden bg-[#473020] px-6 py-16 md:py-32 md:px-16 lg:px-32"
     >
       {/* Decorative Elements */}
       <div className="pointer-events-none absolute inset-0">

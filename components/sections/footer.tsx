@@ -19,7 +19,7 @@ export function Footer() {
           {/* Social Links */}
           <div className="flex items-center gap-3">
             <a 
-              href="https://instagram.com" 
+              href="https://www.instagram.com/dra.danielletelles/"
               target="_blank" 
               rel="noopener noreferrer"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E0D8] text-[#5A5856] transition-all duration-300 hover:border-[#E4405F] hover:bg-[#E4405F] hover:text-white"
@@ -30,7 +30,7 @@ export function Footer() {
               </svg>
             </a>
             <a 
-              href="https://wa.me/5521999999999" 
+              href="https://wa.me/5521993563346?text=Oi,%20dra.%20Dani!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta"
               target="_blank" 
               rel="noopener noreferrer"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E0D8] text-[#5A5856] transition-all duration-300 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
@@ -41,7 +41,7 @@ export function Footer() {
               </svg>
             </a>
             <a 
-              href="https://tiktok.com" 
+              href="https://www.tiktok.com/@dra.danielletelles"
               target="_blank" 
               rel="noopener noreferrer"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E0D8] text-[#5A5856] transition-all duration-300 hover:border-[#000000] hover:bg-[#000000] hover:text-white"
@@ -52,7 +52,7 @@ export function Footer() {
               </svg>
             </a>
             <a 
-              href="https://youtube.com" 
+              href="https://www.youtube.com/@Dra.DanielleTelles"
               target="_blank" 
               rel="noopener noreferrer"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E0D8] text-[#5A5856] transition-all duration-300 hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white"
@@ -76,9 +76,20 @@ export function Footer() {
           <p className="text-xs text-[#5A5856]/70">
             © {new Date().getFullYear()} Dra. Danielle Telles. Todos os direitos reservados.
           </p>
-          <p className="text-[10px] text-[#5A5856]/50">
-            Este site não substitui uma consulta médica.
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="text-[10px] text-[#5A5856]/50">
+              Este site não substitui uma consulta médica.
+            </p>
+            <span className="text-[#5A5856]/30">·</span>
+            <a
+              href="https://zeeprime.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] text-[#5A5856]/50 transition-colors hover:text-[#C86B53]"
+            >
+              Desenvolvido por Zee Prime
+            </a>
+          </div>
         </div>
       </div>
     </footer>

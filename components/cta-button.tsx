@@ -11,7 +11,7 @@ interface CTAButtonProps {
 
 export function CTAButton({ className, size = "default", variant = "default" }: CTAButtonProps) {
   const handleClick = () => {
-    window.open("https://wa.me/5521999999999?text=Olá! Gostaria de agendar uma consulta particular.", "_blank")
+    window.open("https://wa.me/5521993563346?text=Oi,%20dra.%20Dani!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20consulta", "_blank")
   }
 
   const isLight = variant === "light"
@@ -26,9 +26,9 @@ export function CTAButton({ className, size = "default", variant = "default" }: 
         isLight 
           ? "bg-white text-[#2D2B2A] shadow-lg shadow-white/20 hover:bg-white hover:shadow-white/30" 
           : "bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 hover:bg-[#20BA5C] hover:shadow-[#25D366]/50",
-        isLarge 
-          ? "h-auto px-12 py-7 text-base md:px-14 md:py-8 md:text-lg" 
-          : "h-auto px-10 py-6 text-sm md:px-12 md:py-7 md:text-base",
+        isLarge
+          ? "h-auto w-full sm:w-auto px-8 py-5 text-sm md:px-12 md:py-7 md:text-base lg:px-14 lg:py-8 lg:text-lg"
+          : "h-auto w-full sm:w-auto px-8 py-5 text-sm md:px-10 md:py-6 md:text-base",
         className
       )}
     >

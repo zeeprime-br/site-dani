@@ -12,7 +12,6 @@ const sora = Sora({
 export const metadata: Metadata = {
   title: 'Dra. Danielle Telles | Emagrecimento e Reposição Hormonal',
   description: 'Destrave o seu metabolismo na raiz com a tecnologia dos injetáveis e um acompanhamento médico completo. Consulta Particular Presencial ou Online.',
-  generator: 'v0.app',
   icons: {
     icon: [
       {

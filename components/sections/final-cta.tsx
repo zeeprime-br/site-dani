@@ -27,7 +27,7 @@ export function FinalCTA() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#C86B53] px-6 py-32 md:px-16 lg:px-32"
+      className="relative overflow-hidden bg-[#C86B53] px-6 py-16 md:py-32 md:px-16 lg:px-32"
     >
       {/* Decorative pattern */}
       <div className="pointer-events-none absolute inset-0 opacity-10">
