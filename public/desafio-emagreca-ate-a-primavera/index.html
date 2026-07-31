@@ -1616,7 +1616,10 @@
               </ul>
             </div>
             <div style="margin-top: 26px;">
-              <a class="button js-placeholder-link" href="#" aria-disabled="true">
+              <a
+                class="button"
+                href="https://chat.whatsapp.com/CAYJuKEo4FI4tcHghoPDa0?s=cl&amp;p=i&amp;ilr=4"
+              >
                 Entrar no grupo exclusivo do WhatsApp
               </a>
             </div>
@@ -1850,12 +1853,6 @@
 
         tick();
         window.setInterval(tick, 1000);
-
-        document.querySelectorAll(".js-placeholder-link").forEach((link) => {
-          link.addEventListener("click", (event) => {
-            event.preventDefault();
-          });
-        });
 
         const track = document.querySelector("[data-carousel-track]");
         const prev = document.querySelector("[data-carousel-prev]");
