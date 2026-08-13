@@ -884,6 +884,86 @@
         content: "";
       }
 
+      .qualification-form {
+        display: grid;
+        gap: 13px;
+        max-width: 640px;
+        margin: 24px auto 0;
+        border: 1px solid rgba(71, 48, 32, 0.12);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.72);
+        padding: clamp(14px, 3vw, 22px);
+        text-align: left;
+      }
+
+      .qualification-form__header {
+        text-align: center;
+      }
+
+      .qualification-form__header h3 {
+        margin-bottom: 6px;
+        color: var(--brown);
+        font-size: clamp(1.08rem, 3vw, 1.35rem);
+        letter-spacing: -0.02em;
+      }
+
+      .qualification-form__header p {
+        margin: 0 auto;
+        max-width: 460px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        color: var(--brown);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        border: 1px solid rgba(71, 48, 32, 0.18);
+        border-radius: 14px;
+        background: rgba(253, 251, 247, 0.95);
+        padding: 13px 14px;
+        color: var(--charcoal);
+        font: inherit;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .field textarea {
+        min-height: 94px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: rgba(200, 107, 83, 0.78);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(200, 107, 83, 0.14);
+      }
+
+      .qualification-form .button {
+        margin-top: 6px;
+      }
+
+      .form-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.45;
+        text-align: center;
+      }
+
       .availability {
         display: grid;
         gap: 10px;
@@ -1596,17 +1676,17 @@
       <section class="cream" id="investimento">
         <div class="section-inner">
           <div class="price-box">
-            <div class="locked" aria-label="Inscrições apenas no grupo do WhatsApp">
+            <div class="locked" aria-label="Inscrições pelo WhatsApp após qualificação">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12v10H6V10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              Inscrições apenas no grupo do WhatsApp
+              Inscrições pelo WhatsApp após qualificação
             </div>
             <h2>As 10 vagas abrem em 13/08, às 17h</h2>
             <p class="price" aria-hidden="true">12x de R$<span class="blur">???</span></p>
             <p class="section-lead">
-              O valor e as inscrições serão liberados apenas para quem estiver no grupo
-              exclusivo do WhatsApp.
+              Preencha a qualificação para seguir para o WhatsApp da equipe e receber
+              as próximas orientações.
             </p>
             <div class="seats" aria-label="Vagas do desafio">
               <div class="seats-head">
@@ -1631,16 +1711,47 @@
                 <li>Premiação para as 3 melhores evoluções</li>
               </ul>
             </div>
-            <div style="margin-top: 26px;">
-              <a
-                class="button"
-                href="https://chat.whatsapp.com/CAYJuKEo4FI4tcHghoPDa0?s=cl&amp;p=i&amp;ilr=4"
-              >
-                Entrar no grupo exclusivo do WhatsApp
-              </a>
-            </div>
+            <form class="qualification-form" data-qualification-form>
+              <div class="qualification-form__header">
+                <h3>Preencha para seguir para o atendimento</h3>
+                <p>
+                  Essas informações ajudam a entender seu momento antes de você falar
+                  com a equipe no WhatsApp.
+                </p>
+              </div>
+              <div class="field">
+                <label for="lead-name">Nome completo:</label>
+                <input id="lead-name" name="nome" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="lead-age">Idade:</label>
+                <input id="lead-age" name="idade" type="number" inputmode="numeric" min="18" max="100" required />
+              </div>
+              <div class="field">
+                <label for="lead-cpf">CPF:</label>
+                <input id="lead-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" required />
+              </div>
+              <div class="field">
+                <label for="lead-phone">Telefone:</label>
+                <input id="lead-phone" name="telefone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="field">
+                <label for="lead-goal">O que você busca com o desafio:</label>
+                <textarea id="lead-goal" name="objetivo" required></textarea>
+              </div>
+              <div class="field">
+                <label for="lead-investment">Quanto você está disposto a investir na sua saúde:</label>
+                <input id="lead-investment" name="investimento" type="text" required />
+              </div>
+              <button class="button" type="submit">
+                Quero garantir meu desconto
+              </button>
+              <p class="form-note">
+                Ao enviar, você será encaminhada para o WhatsApp da equipe.
+              </p>
+            </form>
             <p class="button-note">
-              Entrar no grupo não garante vaga. As vagas serão liberadas em 13/08, às 17h.
+              O envio do formulário não garante vaga. A confirmação acontece pelo atendimento no WhatsApp.
             </p>
           </div>
         </div>
@@ -1869,6 +1980,27 @@
 
         tick();
         window.setInterval(tick, 1000);
+
+        const qualificationForm = document.querySelector("[data-qualification-form]");
+        if (qualificationForm) {
+          qualificationForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const formData = new FormData(qualificationForm);
+            const value = (field) => String(formData.get(field) || "").trim();
+            const message = [
+              "Quero garantir meu desconto para o Desafio Emagreça até a Primavera",
+              "",
+              `Nome completo: ${value("nome")}`,
+              `Idade: ${value("idade")}`,
+              `CPF: ${value("cpf")}`,
+              `Telefone: ${value("telefone")}`,
+              `O que busco com o desafio: ${value("objetivo")}`,
+              `Quanto estou disposto(a) a investir na minha saúde: ${value("investimento")}`,
+            ].join("\n");
+
+            window.location.href = `https://wa.me/5521993563346?text=${encodeURIComponent(message)}`;
+          });
+        }
 
         const track = document.querySelector("[data-carousel-track]");
         const prev = document.querySelector("[data-carousel-prev]");
