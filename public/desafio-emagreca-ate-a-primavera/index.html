@@ -760,33 +760,6 @@
         letter-spacing: -0.08em;
       }
 
-      .price::before,
-      .price::after {
-        position: absolute;
-        inset: 50% -8px auto;
-        z-index: 2;
-        height: 0.32em;
-        transform: translateY(-50%) rotate(-9deg);
-        border-radius: 999px;
-        background:
-          linear-gradient(90deg, rgba(71, 48, 32, 0.94), rgba(200, 107, 83, 0.9));
-        box-shadow: 0 12px 26px rgba(71, 48, 32, 0.26);
-        content: "";
-      }
-
-      .price::after {
-        transform: translateY(-50%) rotate(9deg);
-      }
-
-      .price .blur {
-        display: inline-block;
-        transform: translateY(0.02em);
-        color: rgba(71, 48, 32, 0.72);
-        filter: none;
-        -webkit-user-select: none;
-        user-select: none;
-      }
-
       .seats {
         margin: 12px auto 0;
         max-width: 560px;
@@ -1683,7 +1656,7 @@
               Inscrições pelo WhatsApp após qualificação
             </div>
             <h2>As 10 vagas abrem em 14/08, às 10h</h2>
-            <p class="price" aria-hidden="true">12x de R$<span class="blur">???</span></p>
+            <p class="price">12x de R$447</p>
             <p class="section-lead">
               Preencha a qualificação para seguir para o WhatsApp da equipe e receber
               as próximas orientações.
