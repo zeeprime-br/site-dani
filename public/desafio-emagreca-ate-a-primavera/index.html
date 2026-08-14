@@ -768,6 +768,75 @@
         letter-spacing: -0.02em;
       }
 
+      .fast-bonus {
+        margin: 14px auto 0;
+        max-width: 620px;
+        border: 1px solid rgba(200, 107, 83, 0.24);
+        border-radius: 24px;
+        background:
+          linear-gradient(135deg, rgba(200, 107, 83, 0.12), rgba(255, 248, 244, 0.92));
+        padding: 14px;
+        text-align: left;
+      }
+
+      .fast-bonus__label {
+        display: inline-flex;
+        margin-bottom: 7px;
+        border-radius: 999px;
+        background: rgba(71, 48, 32, 0.08);
+        padding: 5px 9px;
+        color: var(--terracotta-dark);
+        font-size: 0.7rem;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .fast-bonus h3 {
+        margin: 0;
+        color: var(--brown);
+        font-size: clamp(1.08rem, 4vw, 1.42rem);
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+      }
+
+      .fast-bonus p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+
+      .fast-bonus__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .fast-bonus__item {
+        border-radius: 16px;
+        background: var(--white);
+        padding: 10px 8px;
+        text-align: center;
+        box-shadow: 0 12px 24px rgba(71, 48, 32, 0.08);
+      }
+
+      .fast-bonus__item span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 750;
+      }
+
+      .fast-bonus__item strong {
+        display: block;
+        margin-top: 2px;
+        color: var(--brown);
+        font-size: clamp(1.06rem, 4vw, 1.32rem);
+        line-height: 1;
+      }
+
       .seats {
         margin: 12px auto 0;
         max-width: 560px;
@@ -1670,6 +1739,28 @@
               Preencha a qualificação para seguir para o WhatsApp da equipe e receber
               as próximas orientações.
             </p>
+            <div class="fast-bonus" aria-label="Bônus para as primeiras confirmações">
+              <span class="fast-bonus__label">Bônus para decidir cedo</span>
+              <h3>As 3 primeiras pacientes que confirmarem o pagamento ganham cashback</h3>
+              <p>
+                O valor entra como crédito para renovação do protocolo ou para outros
+                produtos da Dra. Dani.
+              </p>
+              <div class="fast-bonus__grid">
+                <div class="fast-bonus__item">
+                  <span>1ª confirmação</span>
+                  <strong>R$500</strong>
+                </div>
+                <div class="fast-bonus__item">
+                  <span>2ª confirmação</span>
+                  <strong>R$400</strong>
+                </div>
+                <div class="fast-bonus__item">
+                  <span>3ª confirmação</span>
+                  <strong>R$300</strong>
+                </div>
+              </div>
+            </div>
             <div class="seats" aria-label="Vagas do desafio">
               <div class="seats-head">
                 <strong>10 vagas restantes</strong>
