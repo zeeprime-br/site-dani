@@ -1,0 +1,9 @@
+// Legacy exports remain OFF for historical modules, which are not loaded.
+export const ANALYTICS_CONFIG = Object.freeze({enabled:false});
+export const GOOGLE_CONFIG = Object.freeze({enabled:false,integration_approved:false,gtm_id:null,measurement_id:null});
+// URL from the documented embed template, not extracted from the dashboard.
+// Local demo only. Parent checked account/player settings; no deployment approved.
+export const GUMLET_CONFIG = Object.freeze({
+  assetId:'6abd04e5747193cb63926820', playbackApproved:true,
+  insightsApproved:false, metaApproved:false, pixelId:null,
+});

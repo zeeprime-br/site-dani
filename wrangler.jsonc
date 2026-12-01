@@ -3,6 +3,52 @@
   "name": "site-dani",
   "compatibility_date": "2026-04-14",
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    "binding": "SITE_ASSETS",
+    "run_worker_first": [
+      "/vsl",
+      "/vsl/*"
+    ]
+  },
+  "main": "workers/vsl/index.mjs",
+  "keep_vars": true,
+  "rules": [
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.bin"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "ESModule",
+      "globs": [
+        "worker.js",
+        "danielle-vsl-router.mjs",
+        "danielle-vsl-bridge.mjs",
+        "danielle-vsl-meta-cta.mjs"
+      ],
+      "fallthrough": false
+    }
+  ],
+  "vars": {
+    "DANIELLE_VSL_ATTRIBUTION": "on",
+    "DANIELLE_VSL_READ_BRIDGE": "on",
+    "DANI_META_CTA": "on"
+  },
+  "services": [
+    {
+      "binding": "DANIELLE_VSL_ISSUER",
+      "service": "danielle-vsl-reference-issuer"
+    },
+    {
+      "binding": "DANIELLE_VSL_READER",
+      "service": "danielle-vsl-reference-reader"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "DANI_META_CTA_TOKEN"
+    ]
   }
 }

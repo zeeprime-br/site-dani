@@ -1,0 +1,81 @@
+import { CTA_CONFIG, BRIDGE_CONFIG, resolveCtaAction } from './config.mjs';
+import './vendor/web_acquisition.js';
+
+const MESSAGE='Olá, Dra. Dani! Gostaria de agendar uma consulta.';
+
+function handleImageError(event) {
+  const image = event.currentTarget;
+  image.hidden = true;
+  const fallback = image.parentElement.querySelector('.image-fallback');
+  if (fallback) fallback.hidden = false;
+}
+
+function handleFaqKeydown(event) {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  const details = event.currentTarget.closest('details');
+  details.open = !details.open;
+}
+
+document.querySelectorAll('.qa-image').forEach((image) => image.addEventListener('error', handleImageError));
+document.querySelectorAll('.faq-list summary').forEach((summary) => summary.addEventListener('keydown', handleFaqKeydown));
+document.querySelectorAll('.js-live-cta').forEach((anchor) => {
+  anchor.textContent = anchor.dataset.label || CTA_CONFIG.label;
+  const action = resolveCtaAction(CTA_CONFIG);
+  if (!action.navigate) {
+    anchor.removeAttribute('href');
+    const notice = document.getElementById(anchor.getAttribute('aria-describedby'));
+    notice.textContent = action.message;
+    notice.hidden = false;
+    return;
+  }
+  window.SpineWebAcquisition.attach(anchor, {
+    destination: action.destination,
+    endpoint: BRIDGE_CONFIG.endpoint,
+    // Hard closed until the real policy/configuration is supplied and reviewed.
+    consent: () => false,
+    context: () => ({}),
+    timeoutMs: 1200,
+  });
+});
+
+const arrivedAt=Date.now();
+const campaignClick=new URL(location.href).searchParams.getAll('fbclid');
+let reportedCta=false;
+function reportPaidCta(){
+ if(reportedCta||campaignClick.length!==1||!/^[A-Za-z0-9_-]{12,512}$/.test(campaignClick[0]))return;
+ reportedCta=true;
+ try{fetch('/vsl/_cta-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({click:campaignClick[0],landed:arrivedAt}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}).catch(()=>{});}catch{}
+}
+
+const ROUTE='/vsl/_reference';
+const ALIAS=/^[A-Za-z0-9_-]{22}$/;
+let busy=false;
+for(const a of document.querySelectorAll('a.js-live-cta[href]')){
+  const dest=new URL(a.href);
+  if(dest.origin!=='https://wa.me')continue;
+  dest.searchParams.set('text',MESSAGE);
+  a.href=dest.href;
+  a.addEventListener('click',async e=>{
+    if(!e.isTrusted||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(busy)return;
+    busy=true;
+    reportPaidCta();
+    let next=dest.href;
+    const c=new AbortController();
+    let timer;
+    try{
+      const reservation=(async()=>{
+        const r=await fetch(ROUTE,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:c.signal});
+        if(!r.ok) throw Error();
+        return (await r.json()).reference;
+      })();
+      const alias=await Promise.race([reservation,new Promise((_,reject)=>{timer=setTimeout(()=>{c.abort();reject(Error());},1500);})]);
+      if(typeof alias!=='string'||!ALIAS.test(alias))throw Error();
+      const target=new URL(next);target.searchParams.set('text',MESSAGE+'\n\nCódigo de atendimento (não apagar):\n[IR:'+alias+']');
+      next=target.href;
+    }catch{}finally{clearTimeout(timer);busy=false;}
+    location.assign(next);
+  });
+}

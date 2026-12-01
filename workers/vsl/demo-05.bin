@@ -1,0 +1,39 @@
+export function buildPlayerUrl(config, choices = {}) {
+  if (config?.playbackApproved !== true || !/^[a-f0-9]{24}$/.test(config.assetId)) return null;
+  const url = new URL(`https://play.gumlet.io/embed/${config.assetId}`);
+  url.searchParams.set('disable_insights', String(!(config.insightsApproved === true && choices.insights === true)));
+  if (config.metaApproved === true && choices.meta === true && typeof config.pixelId === 'string' && /^\d+$/.test(config.pixelId)) {
+    url.searchParams.set('facebook_pixel_id', config.pixelId);
+  }
+  return url.href;
+}
+
+export const CONSENT_KEY = 'danielle-gumlet-consent';
+export const CONSENT_VERSION = 'gumlet-local-v1';
+const denied = () => ({insights:false,meta:false});
+export function createConsentRuntime({storage = () => globalThis.localStorage} = {}) {
+  let choices = denied();
+  try {
+    const saved = JSON.parse(storage().getItem(CONSENT_KEY));
+    if (saved?.version === CONSENT_VERSION && typeof saved.insights === 'boolean' && typeof saved.meta === 'boolean') {
+      choices = {insights:saved.insights,meta:saved.meta};
+    }
+  } catch { /* Unavailable or invalid storage is not consent. */ }
+  function save(next) {
+    const proposed = {insights:next?.insights === true,meta:next?.meta === true};
+    let stored = false;
+    try {
+      storage().setItem(CONSENT_KEY,JSON.stringify({version:CONSENT_VERSION,...proposed}));
+      stored = true;
+    } catch { /* Failed persistence must not create a grant. */ }
+    choices = stored ? proposed : denied();
+    return {stored,choices:{...choices}};
+  }
+  return {get choices(){return {...choices};},save,deny:()=>save(denied())};
+}
+export function applyPlayerSource(frame, source) {
+  if (frame.getAttribute('src') === source) return false;
+  if (source === null) frame.removeAttribute('src');
+  else frame.setAttribute('src',source);
+  return true;
+}

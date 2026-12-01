@@ -1,0 +1,60 @@
+import { CTA_CONFIG, BRIDGE_CONFIG, resolveCtaAction } from './config.mjs';
+import './vendor/web_acquisition.js';
+
+const MESSAGE='Olá, Dra. Dani! Gostaria de agendar uma consulta.';
+
+function handleImageError(event) {
+  const image = event.currentTarget;
+  image.hidden = true;
+  const fallback = image.parentElement.querySelector('.image-fallback');
+  if (fallback) fallback.hidden = false;
+}
+
+function handleFaqKeydown(event) {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  const details = event.currentTarget.closest('details');
+  details.open = !details.open;
+}
+
+document.querySelectorAll('.qa-image').forEach((image) => image.addEventListener('error', handleImageError));
+document.querySelectorAll('.faq-list summary').forEach((summary) => summary.addEventListener('keydown', handleFaqKeydown));
+document.querySelectorAll('.js-live-cta').forEach((anchor) => {
+  if (anchor.id !== 'floating-contact') anchor.textContent = anchor.dataset.label || CTA_CONFIG.label;
+  const action = resolveCtaAction(CTA_CONFIG);
+  if (!action.navigate) {
+    anchor.removeAttribute('href');
+    const notice = document.getElementById(anchor.getAttribute('aria-describedby'));
+    notice.textContent = action.message;
+    notice.hidden = false;
+    return;
+  }
+  window.SpineWebAcquisition.attach(anchor, {
+    destination: action.destination,
+    endpoint: BRIDGE_CONFIG.endpoint,
+    // Hard closed until the real policy/configuration is supplied and reviewed.
+    consent: () => false,
+    context: () => ({}),
+    timeoutMs: 1200,
+  });
+});
+
+// Visibility follows the actual viewport; never remove the focused action.
+const floatingContact = document.querySelector('#floating-contact');
+const floatingNotice = document.querySelector('#floating-notice');
+const hero = document.querySelector('#inicio');
+const contactButtons = [...document.querySelectorAll('.js-live-cta:not(#floating-contact)')];
+function intersectsViewport(element) {
+  const rect = element.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+}
+function updateFloatingContact() {
+  if (document.activeElement === floatingContact) return;
+  floatingContact.hidden = intersectsViewport(hero) || contactButtons.some(intersectsViewport);
+  floatingNotice.hidden = floatingContact.hidden || !floatingNotice.textContent;
+}
+const contactObserver = new IntersectionObserver(updateFloatingContact);
+[hero, ...contactButtons].forEach(element => contactObserver.observe(element));
+floatingContact.addEventListener('blur', () => requestAnimationFrame(updateFloatingContact));
+window.addEventListener('resize', updateFloatingContact);
+updateFloatingContact();
