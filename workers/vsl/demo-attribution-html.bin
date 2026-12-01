@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o acompanhamento médico, nutricional e psicológico da Dra. Danielle Telles, a consulta de mapeamento e os valores do protocolo.">
+  <title>Dra. Danielle Telles | Acompanhamento médico</title>
+  <link rel="stylesheet" href="/vsl/_/src/styles-ux-r1.css">
+  <script type="module" src="/vsl/_/src/app-native-meta-v1.mjs"></script>
+  <script type="module" src="/vsl/_/src/player-r1.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main id="conteudo">
+    <section class="fold hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="identity">Dra. Danielle Telles <span>CRM 5295511-6 RJ</span></p>
+        <h1 id="hero-title">Você faz dieta, tenta de tudo para emagrecer… mas o peso sempre volta?</h1>
+        <p class="lede">Conheça o acompanhamento médico, nutricional e psicológico da Dra. Danielle Telles para emagrecer e cuidar da manutenção do peso.</p>
+      </div>
+      <div class="video-shell" aria-label="Vídeo principal">
+        <p class="video-note">Assista à explicação da Dra. Danielle</p>
+        <div class="player-frame">
+          <div class="player-stage">
+          <video id="vsl" poster="/vsl/_/assets/images/vsl-poster-r1.webp" controls playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo da Dra. Danielle Telles" src="https://media.dradanielletelles.com.br/vsl/e5c0878320cbcf80d4d2ffb2ee4c2cd4af331244ee69f7db09284c1046c6f271/vsl-web.mp4"></video>
+            <button type="button" class="player-start" hidden>▶ Assistir ao vídeo</button>
+          </div>
+          <div class="player-tools" role="group" aria-label="Controles do vídeo" hidden>
+            <button type="button" class="player-play">Reproduzir</button>
+            <button type="button" class="player-sound">Silenciar</button>
+            <button type="button" class="player-expand">Tela cheia</button>
+          </div>
+          <p class="player-status" role="status" hidden></p>
+        </div>
+      </div>
+      <div class="hero-action"><a class="cta js-price-link" href="#investimento">Ver consulta e valores <span aria-hidden="true">→</span></a></div>
+    </section>
+    <section class="fold identification" id="contexto" aria-labelledby="contexto-title">
+      <h2 id="contexto-title">Cansa começar de novo quando você já tentou tanta coisa.</h2>
+      <div class="split-copy"><div><p>Você organiza a alimentação, tenta encaixar a academia, vê o peso baixar. Mas a rotina aperta, fica difícil manter o plano e, com o peso voltando, vem a frustração de ter que recomeçar.</p><p>Talvez isso apareça no beliscar à noite ou na vontade de comer quando a ansiedade aumenta. Talvez você já tenha passado por dietas, remédios e até uma cirurgia. Essas experiências merecem ser ouvidas, sem transformar cada dificuldade em falta de esforço.</p></div><div class="context-card"><h3>O plano precisa conhecer a vida que você leva.</h3><p>O que foi possível manter? O que ficou inviável? Em quais momentos a alimentação se tornou mais difícil?</p><p>As respostas ajudam a construir um acompanhamento que considere sua saúde e sua rotina, em vez de pedir que você repita uma tentativa que já não funcionou para você.</p></div></div>
+    </section>
+    <section class="fold profile" id="medica" aria-labelledby="perfil-title">
+      <div class="portrait-frame"><img class="qa-image" src="/vsl/_/assets/images/dani-profissional-3.webp" width="675" height="1200" loading="lazy" alt="Retrato da Dra. Danielle Telles"><div class="image-fallback" role="status" hidden>Imagem indisponível</div></div>
+      <div class="profile-copy"><h2 id="perfil-title">Uma médica que também conhece essa dificuldade de perto.</h2><p>A Dra. Danielle Telles também passou pela dificuldade de emagrecer e fez o próprio protocolo. Essa experiência pessoal faz parte da forma como ela apresenta seu trabalho e acolhe a história de suas pacientes.</p><p><strong>Dra. Danielle Telles</strong><br>CRM 5295511-6 RJ</p><ul class="credentials"><li>Fellow em Nutrologia</li><li>Modulação Hormonal Feminina</li><li>Terapias Injetáveis Avançadas</li></ul><p>Seu trabalho tem foco no cuidado da mulher e na combinação de acompanhamento médico, nutricional e psicológico.</p><a class="cta js-price-link" href="#investimento">Quero conhecer a consulta</a></div>
+    </section>
+    <section class="fold proof" id="relatos" aria-labelledby="prova-title">
+      <h2 id="prova-title">Camila e Isabelle: duas histórias, caminhos diferentes.</h2>
+      <p>Antes dos números, havia mulheres que já estavam cansadas de tentar. Conheça as histórias de Camila e Isabelle com o acompanhamento da Dra. Danielle.</p>
+      <div class="proof-grid">
+        <figure><img class="qa-image" src="/vsl/_/assets/images/camila-antes-depois.webp" width="1080" height="1080" loading="lazy" alt="Camila antes e depois do acompanhamento"><div class="image-fallback" role="status" hidden>Imagem indisponível</div><figcaption><h3>Camila <span class="case-number">50 kg perdidos*</span></h3><p>Camila, modelo plus size, chegou cansada de tentar sozinha, sem acreditar que conseguiria chegar àquele resultado.</p><p>Com o protocolo, Camila perdeu 50 kg. Uma mudança que ela não imaginava ao começar.</p><small>*Caso individual. Resultados variam.</small></figcaption></figure>
+        <figure><img class="qa-image" src="/vsl/_/assets/images/isabelle-antes-depois.webp" width="1080" height="1350" loading="lazy" alt="Isabelle antes e depois do acompanhamento"><div class="image-fallback" role="status" hidden>Imagem indisponível</div><figcaption><h3>Isabelle <span class="case-number">47 kg perdidos*</span></h3><p>Isabelle já havia feito várias tentativas de emagrecimento antes do protocolo. Perdeu 47 kg e passou a viver uma rotina diferente daquela de antes.</p><small>*Caso individual. Resultados variam.</small></figcaption></figure>
+      </div>
+    </section>
+    <section class="fold method" id="metodo" aria-labelledby="metodo-title">
+      <h2 id="metodo-title">O que torna o protocolo personalizado, na prática?</h2>
+      <p>A proposta reúne cuidado médico, alimentação e apoio psicológico. Se houver indicação de medicação, ela entra nesse plano: não substitui o trabalho de entender suas dificuldades nem o acompanhamento ao longo do tratamento.</p>
+      <div class="split-copy"><article><h3>Antes de escolher uma conduta</h3><p>Histórico de saúde, tratamentos anteriores e rotina ajudam a discutir o que faz sentido para você. O objetivo é definir quais cuidados adotar, se há indicação de medicamento e como organizar o tempo de acompanhamento.</p></article><article class="context-card"><h3>Depois que o tratamento começa</h3><p>Os retornos permitem conversar sobre a resposta ao plano, dificuldades na alimentação e sintomas que apareceram. Essas informações orientam a reavaliação das condutas e, quando necessário, os ajustes da medicação pela médica.</p></article></div>
+      <p>Ter uma medicação em mãos não responde, por si só, como lidar com uma reação, adaptar a alimentação ou cuidar da manutenção do peso. É para acompanhar essas decisões que o protocolo prevê profissionais ao longo do caminho. Não inicie, altere doses ou interrompa um medicamento por conta própria.</p>
+    </section>
+    <section class="fold included" id="acompanhamento" aria-labelledby="incluso-title">
+      <h2 id="incluso-title">Seu protocolo completo</h2>
+      <p>Medicação quando indicada, nutrição, psicologia e retornos médicos fazem parte da proposta. Você conhece a composição e o período do seu plano na consulta.</p>
+      <div class="included-grid">
+        <article><h3>Medicação, quando indicada</h3><p>Prevista como parte do protocolo quando houver indicação médica. A escolha e a dose dependem da avaliação; nos retornos, a médica reavalia a resposta e a tolerância ao tratamento.</p></article>
+        <article><h3>Acompanhamento nutricional</h3><p>Para trabalhar a alimentação durante o protocolo e discutir as dificuldades que aparecem na rotina. O plano precisa ser viável também nos dias em que comer como planejado é mais difícil.</p></article>
+        <article><h3>Acompanhamento psicológico</h3><p>Apoio para trabalhar a relação emocional com a comida. Quando comer se mistura com ansiedade ou frustração, há espaço para conversar sobre isso, além de discutir o que vai no prato.</p></article>
+        <article><h3>Retornos médicos</h3><p>Consultas com a Dra. Danielle para acompanhar a evolução e ajustar o cuidado. Os retornos previstos no protocolo permitem rever o plano com as informações que surgem durante o tratamento.</p></article>
+      </div>
+      <a class="cta js-price-link" href="#investimento">Ver o que cada etapa oferece</a>
+    </section>
+    <section class="fold steps" id="caminho" aria-labelledby="passos-title">
+      <h2 id="passos-title">Da primeira conversa ao cuidado com a manutenção.</h2>
+      <ol class="steps-list">
+        <li><span class="step-number" aria-hidden="true">01</span><h3>Mapeamento Completo</h3><p>Histórico, rotina e tentativas anteriores, com bioimpedância prevista na consulta. Um ponto de partida para discutir sua saúde e seus objetivos.</p></li>
+        <li><span class="step-number" aria-hidden="true">02</span><h3>Plano personalizado</h3><p>Definição dos cuidados, da eventual medicação e do tempo de acompanhamento. Você conhece a proposta e a composição do protocolo antes de decidir.</p></li>
+        <li><span class="step-number" aria-hidden="true">03</span><h3>Acompanhamento</h3><p>Nutrição, psicologia e retornos médicos para trabalhar dificuldades e reavaliar as condutas ao longo do caminho.</p></li>
+        <li><span class="step-number" aria-hidden="true">04</span><h3>Manutenção</h3><p>Planejamento dos cuidados para depois da perda de peso, incluindo a continuidade do acompanhamento e a revisão do tratamento conforme a evolução.</p></li>
+      </ol>
+    </section>
+    <section class="fold women" id="mulher" aria-labelledby="mulher-title">
+      <div class="split-copy"><div><h2 id="mulher-title">Emagrecimento com atenção à saúde da mulher após os 40.</h2><p>O foco da Dra. Danielle é a mulher 40+, com atenção à perimenopausa e à menopausa. Essa fase da vida, os sintomas e as mudanças na rotina entram na conversa sobre o seu tratamento.</p></div><div class="context-card"><h3>“Estou na menopausa. Ainda faz sentido buscar ajuda?”</h3><p>A idade não deve encerrar essa conversa. Se a alimentação, o descanso ou a disposição mudaram, vale contar como isso aparece no seu dia e o que ficou mais difícil de manter.</p><p>O acompanhamento considera essas mudanças ao discutir os cuidados para você. Tratamentos hormonais só entram quando há indicação, após avaliação de riscos e benefícios.</p></div></div>
+    </section>
+    <section class="fold objections" id="receios" aria-labelledby="receios-title">
+      <h2 id="receios-title">É compreensível querer respostas antes de tentar de novo.</h2>
+      <div class="open-answers">
+        <details><summary>“Já fiz de tudo. Até bariátrica.”</summary><p>Dietas, medicamentos e cirurgia bariátrica fazem parte da sua história clínica. Saber o que você já tentou e quais cuidados recebe hoje ajuda a definir o próximo passo, respeitando as indicações e o acompanhamento de cada tratamento.</p><p>Conhecer o que ajudou, o que não foi possível manter e quais cuidados você já recebe permite discutir a continuidade do tratamento, sem repetir às cegas o caminho anterior.</p></details>
+        <details><summary>“Meu medo é perder e recuperar o peso.”</summary><p>O reganho é uma preocupação que merece entrar no plano desde o início. O cuidado com a alimentação e a relação com a comida não deve desaparecer quando a balança muda.</p><p>A manutenção é planejada com a médica, junto do cuidado nutricional e psicológico. A redução ou suspensão da medicação, quando indicada, é orientada durante o acompanhamento. O reganho ainda pode acontecer; por isso, a evolução precisa continuar sendo observada.</p></details>
+        <details><summary>“E os efeitos colaterais?”</summary><p>Se uma medicação for indicada, você recebe orientação sobre possíveis efeitos colaterais, sinais de atenção e quando buscar atendimento.</p><p>Os retornos servem para acompanhar a tolerância e reavaliar a conduta. Relatar sintomas ajuda a médica a decidir se é necessário ajustar ou interromper o tratamento. Medicamentos podem causar efeitos mesmo com acompanhamento.</p></details>
+        <details><summary>“Eu como por ansiedade. Só remédio resolve?”</summary><p>Se você procura comida nos momentos de ansiedade ou belisca à noite sem perceber, vale olhar para o que está acontecendo nesses momentos. Uma medicação não substitui o apoio para trabalhar a relação emocional com a alimentação.</p><p>Por isso a proposta prevê psicóloga junto do acompanhamento nutricional. Há espaço para compreender essas dificuldades e trabalhar maneiras de lidar com elas, sem reduzir tudo a uma cobrança por disciplina.</p></details>
+      </div>
+      <a class="cta js-price-link" href="#investimento">Quero começar pela consulta</a>
+    </section>
+    <section class="fold investment" id="investimento" aria-labelledby="investimento-title">
+      <h2 id="investimento-title">Primeiro, conhecer seu caso. Depois, decidir pelo protocolo.</h2>
+      <p>Você não precisa escolher um tratamento sem entender o que ele oferece. A consulta de mapeamento e o protocolo são etapas distintas: uma inicia a avaliação; a outra organiza o acompanhamento proposto a partir dela.</p>
+      <div class="price-grid">
+        <article><h3>Consulta de Mapeamento Completo</h3><strong>R$ 650</strong><p>Conversa com a Dra. Danielle sobre seu histórico, rotina e objetivos, com bioimpedância prevista. É o momento de conhecer as possibilidades de cuidado e esclarecer suas dúvidas sobre o plano.</p></article>
+        <article><h3>Protocolo Personalizado</h3><strong><small>A partir de</small> R$ 8.900</strong><p>A proposta reúne medicação quando indicada, nutricionista, psicóloga e retornos médicos. A composição, a duração e o valor final são definidos na consulta, conforme o plano apresentado para você.</p></article>
+      </div>
+      <a class="cta js-live-cta" aria-describedby="cta-notice" href="https://wa.me/5521993563346?text=Ol%C3%A1%2C%20Dra.%20Dani%21%20Gostaria%20de%20agendar%20uma%20consulta.">Consultar disponibilidade</a><p id="cta-notice" class="cta-notice" role="status" aria-live="polite">O contato abre o WhatsApp.</p>
+    </section>
+    <section class="fold faq" id="duvidas" aria-labelledby="faq-title">
+      <h2 id="faq-title">Para organizar sua consulta.</h2>
+      <div class="faq-list">
+        <details><summary>Quanto tempo dura o protocolo?</summary><p>A duração é definida na consulta conforme o plano para o seu caso. Pergunte sobre o período de acompanhamento e os retornos previstos antes de contratar. Esse período não é um prazo garantido para atingir um resultado.</p></details>
+        <details><summary>A medicação e os retornos estão incluídos?</summary><p>O protocolo reúne medicação quando indicada, acompanhamento nutricional, psicológico e retornos médicos. Antes de contratar, confira a composição e o período do seu plano, incluindo quais medicamentos e consultas ele contempla.</p></details>
+        <details><summary>Posso solicitar reembolso ao meu plano de saúde?</summary><p>Antes de contar com reembolso, consulte seu plano de saúde sobre cobertura e documentos exigidos. Esclareça também com a equipe as condições de pagamento e a documentação do atendimento.</p></details>
+        <details><summary>O que confirmar antes de ir à consulta?</summary><p>Confirme com a equipe o local, o horário e se há alguma orientação de preparo. Separe suas dúvidas e as informações sobre tratamentos e medicamentos que já utiliza para conversar com a médica.</p></details>
+        <details><summary>Moro longe. Existe acompanhamento online?</summary><p>Consulte a equipe para saber se o acompanhamento pode ser feito por telemedicina no seu caso. Antes de agendar, pergunte quais etapas exigem presença e como organizar os retornos.</p></details>
+        <details><summary>E se eu precisar remarcar?</summary><p>Avise a equipe assim que souber que não poderá comparecer. Antes de agendar, esclareça as condições de reagendamento e cancelamento, incluindo prazos e eventuais cobranças.</p></details>
+      </div>
+    </section>
+    <section class="fold final-call" id="convite" aria-labelledby="final-title"><h2 id="final-title">Dê o próximo passo com acompanhamento.</h2><p>Agende a Consulta de Mapeamento Completo e leve sua história, suas dúvidas e seus objetivos. É o primeiro passo para conhecer um plano com cuidado médico, nutricional e psicológico.</p><p>A consulta custa R$ 650, com bioimpedância prevista. Converse com a equipe para esclarecer os detalhes do atendimento e consultar a disponibilidade de horários.</p><a class="cta js-live-cta" data-label="Falar com a equipe" aria-describedby="final-notice" href="https://wa.me/5521993563346?text=Ol%C3%A1%2C%20Dra.%20Dani%21%20Gostaria%20de%20agendar%20uma%20consulta.">Falar com a equipe</a><p id="final-notice" class="cta-notice" role="status" aria-live="polite">O contato abre o WhatsApp.</p></section>
+  </main>
+  <footer>
+    <p><strong>Dra. Danielle Telles · CRM 5295511-6 RJ</strong></p>
+    <details id="privacidade">
+      <summary>Privacidade</summary>
+      <p>Ao abrir o WhatsApp, a mensagem pode vir com um código que indica de qual página você veio. Ele é opcional: você pode apagá-lo sem afetar o atendimento.</p>
+      <p>Quando o acesso vem de um anúncio da Meta, o clique no botão do WhatsApp pode ser compartilhado com a Meta para medir e otimizar anúncios. Esse envio não inclui o número, o texto da mensagem ou o código de atendimento. Canal de privacidade: WhatsApp (21) 99356-3346.</p>
+    </details>
+  </footer>
+</body>
+</html>

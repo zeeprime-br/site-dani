@@ -1,0 +1,88 @@
+const video = document.querySelector('#vsl');
+const player = video?.closest('.player-frame');
+if (player) {
+  const tools = player.querySelector('.player-tools');
+  const center = player.querySelector('.player-start');
+  const play = player.querySelector('.player-play');
+  const sound = player.querySelector('.player-sound');
+  const expand = player.querySelector('.player-expand');
+  const status = player.querySelector('.player-status');
+  const obscured = new Map();
+  let expanded = false;
+  let stableScroll = 0;
+  const isFull = () => document.fullscreenElement === player || expanded;
+  function sync() {
+    const failed = !!video.error;
+    const waiting = video.paused || video.ended;
+    center.hidden = failed || !waiting;
+    center.textContent = video.ended ? 'Assistir novamente' : video.currentTime ? 'Continuar vídeo' : '▶ Assistir ao vídeo';
+    play.textContent = waiting ? 'Reproduzir' : 'Pausar';
+    sound.textContent = video.muted ? 'Ativar som' : 'Silenciar';
+    expand.textContent = isFull() ? 'Sair da tela cheia' : 'Tela cheia';
+    play.disabled = sound.disabled = failed;
+    if (failed) {
+      status.hidden = false;
+      status.textContent = 'Não foi possível carregar o vídeo. O acompanhamento e os valores estão logo abaixo.';
+    }
+  }
+  async function toggle() {
+    if (!video.paused && !video.ended) { video.pause(); return; }
+    status.hidden = true;
+    try {
+      const focusWasOnStart = document.activeElement === center;
+      await video.play();
+      if (focusWasOnStart) play.focus({preventScroll:true});
+    } catch {
+      status.hidden = false;
+      status.textContent = 'O vídeo não iniciou. Toque para tentar novamente ou veja os valores abaixo.';
+    }
+  }
+  function setExpanded(on) {
+    if (on === expanded) return;
+    expanded = on;
+    if (on) {
+      stableScroll = window.scrollY;
+      for (let item = player; item.parentElement && item !== document.body; item = item.parentElement) {
+        for (const peer of item.parentElement.children) {
+          if (peer !== item && peer instanceof HTMLElement) {
+            obscured.set(peer, peer.inert); peer.inert = true;
+          }
+        }
+      }
+    } else {
+      for (const [peer, previous] of obscured) peer.inert = previous;
+      obscured.clear();
+    }
+    player.classList.toggle('player-expanded', on);
+    document.documentElement.classList.toggle('vsl-expanded', on);
+    if (!on && Math.abs(window.scrollY - stableScroll) > 2) window.scrollTo({top:stableScroll, behavior:'instant'});
+    expand.focus({preventScroll:true});
+    sync();
+  }
+  expand.addEventListener('click', async () => {
+    if (expanded) { setExpanded(false); return; }
+    if (document.fullscreenElement === player) { await document.exitFullscreen().catch(()=>{}); return; }
+    if (document.fullscreenEnabled && typeof player.requestFullscreen === 'function') {
+      try { await player.requestFullscreen(); return; } catch {}
+    }
+    setExpanded(true);
+  });
+  document.addEventListener('fullscreenchange', sync);
+  player.addEventListener('keydown', (event) => {
+    if (expanded && event.key === 'Escape') { event.preventDefault(); setExpanded(false); }
+    if (expanded && event.key === 'Tab') {
+      const items = [...player.querySelectorAll('button')].filter(item => !item.hidden && !item.disabled);
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
+      else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
+    }
+  });
+  center.addEventListener('click', toggle);
+  play.addEventListener('click', toggle);
+  sound.addEventListener('click', () => { video.muted = !video.muted; });
+  for (const event of ['play','pause','ended','volumechange','error']) video.addEventListener(event, sync);
+  video.controls = false;
+  video.tabIndex = -1;
+  tools.hidden = false;
+  sync();
+}

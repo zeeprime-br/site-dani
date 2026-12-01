@@ -1,0 +1,23 @@
+export const CTA_CONFIG = Object.freeze({
+  enabled: true,
+  label: 'Consultar disponibilidade',
+  mode: 'direct',
+  destination: 'https://wa.me/5521993563346',
+});
+
+const LOCAL_NOTICE = 'Contato ainda não conectado. Nenhuma solicitação foi enviada.';
+
+export function resolveCtaAction(config = CTA_CONFIG) {
+  if (config?.enabled !== true || config.mode !== 'direct' || config.destination !== 'https://wa.me/5521993563346') {
+    return { navigate: false, destination: '', message: LOCAL_NOTICE };
+  }
+
+  return {
+    navigate: true,
+    destination: config.destination,
+    message: '',
+  };
+}
+
+// No endpoint or capture policy has been admitted for Danielle.
+export const BRIDGE_CONFIG = Object.freeze({enabled:false,endpoint:null,config:null,policy:null});
